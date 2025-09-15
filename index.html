@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+  <link rel="icon" type="image/png" href="imgs/icone_princesa.png">
+  <link rel="stylesheet" href="stylePaginaInicial.css" />
+  <meta charset="UTF-8" />
+  <title>Memories Together</title>
+
+</head>
+<body>
+
+  <h1>Gostaria de rever algumas de nossas memórias?</h1>
+
+  <div class="botoes-container" id="botoes">
+    <button id="sim">Sim</button>
+    <button id="nao">Não</button>
+  </div>
+
+  <script>
+    const btnNao = document.getElementById("nao");
+    const btnSim = document.getElementById("sim");
+
+    const container = document.getElementById("botoes");
+
+    const DISTANCIA_DE_FUGA = 80;
+
+    container.addEventListener("mousemove", (e) => {
+      const mouseX = e.clientX - container.getBoundingClientRect().left;
+      const mouseY = e.clientY - container.getBoundingClientRect().top;
+
+      const btnX = btnNao.offsetLeft + btnNao.offsetWidth / 2;
+      const btnY = btnNao.offsetTop + btnNao.offsetHeight / 2;
+
+      const distancia = Math.hypot(mouseX - btnX, mouseY - btnY);
+
+      if (distancia < DISTANCIA_DE_FUGA) {
+        const maxX = container.clientWidth - btnNao.offsetWidth;
+        const maxY = container.clientHeight - btnNao.offsetHeight;
+
+        const novoX = Math.random() * maxX;
+        const novoY = Math.random() * maxY;
+
+        btnNao.style.left = `${novoX}px`;
+        btnNao.style.top = `${novoY}px`;
+      }
+    });
+
+    
+    btnSim.addEventListener("click", () => {
+        window.location.href = "galeria.html"; // Troque pelo nome certo da sua página
+});
+
+  </script>
+
+</body>
+</html>
